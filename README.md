@@ -1,134 +1,170 @@
 End-to-End SQL Data Warehouse Project
 
+A SQL Server-based data warehouse project that integrates CRM and ERP data, implements Medallion Architecture, and transforms raw source data into structured analytical datasets using SQL.
+
 📌 Project Overview
-This project demonstrates the design and development of an end-to-end data warehouse using Microsoft SQL Server. It integrates data from CRM and ERP source systems, processes raw data through multiple transformation layers, and organizes it into an analytics-ready data model.
-The project follows the Medallion Architecture (Bronze, Silver, and Gold) to manage data ingestion, cleaning, transformation, and analytical modelling.
-The primary objective is to transform raw operational data into structured, reliable datasets that support reporting and business analysis.
 
-🎯 Project Objectives
-Design and implement a modern data warehouse using SQL Server.
-Integrate data from multiple CRM and ERP source systems.
-Implement Bronze, Silver, and Gold data layers.
-Perform data cleaning, standardization, and validation.
-Identify and handle duplicate, missing, and inconsistent data.
-Develop reusable SQL stored procedures for data loading.
-Design dimensional models using Star Schema.
-Prepare structured datasets for analytical queries and reporting.
+This project demonstrates the development of a modern data warehouse using Microsoft SQL Server.
 
-🏗️ Data Architecture
-The project follows a three-layer Medallion Architecture.
+It consolidates data from CRM and ERP source systems and processes it through three layers:
+
+Bronze: Raw data ingestion.
+
+Silver: Data cleaning, standardization, and transformation.
+
+Gold: Analytical data modelling using a Star Schema.
+
+The final data model provides structured and reliable datasets for business analysis and reporting.
+
+🏗️ Architecture
+
+The project follows the Medallion Architecture with three data processing layers.
+
+Layer
+
+Description
+
+🥉 Bronze
+
+Stores raw CRM and ERP source data.
+
+🥈 Silver
+
+Cleans, standardizes, and validates data.
+
+🥇 Gold
+
+Organizes transformed data into fact and dimension tables for analytics.
+
+Data Flow
+
+       CRM Sources          ERP Sources
+            |                    |
+            +---------+----------+
+                      |
+                      v
+              +---------------+
+              |    BRONZE     |
+              |   Raw Data    |
+              +---------------+
+                      |
+                      v
+              +---------------+
+              |    SILVER     |
+              | Data Cleaning |
+              | Transformation|
+              | Data Validation|
+              +---------------+
+                      |
+                      v
+              +---------------+
+              |     GOLD      |
+              |  Fact Tables  |
+              | Dimension Tables|
+              +---------------+
+                      |
+                      v
+              +---------------+
+              |   Analytics   |
+              |   & Reporting |
+              +---------------+
+
+⚙️ Implementation Details
+
 1. Bronze Layer – Raw Data Ingestion
-The Bronze layer stores raw data extracted from CRM and ERP source files.
 
-Key implementations:
-Created database tables to store source data.
-Loaded raw CSV data into SQL Server.
+Created database tables to store raw CRM and ERP data.
+
+Loaded source CSV files into SQL Server.
+
 Preserved source data for downstream processing.
+
 Implemented SQL scripts and stored procedures for data loading.
 
 2. Silver Layer – Data Cleaning & Transformation
-The Silver layer focuses on improving data quality and preparing consistent datasets for analytical use.
-Key implementations:
+
 Performed data cleaning and standardization.
+
 Identified and handled duplicate records.
+
 Validated data completeness and consistency.
-Addressed data type and formatting inconsistencies.
-Applied SQL transformations to integrate CRM and ERP datasets.
-Implemented data quality checks to validate transformed records.
+
+Addressed datatype and formatting inconsistencies.
+
+Applied SQL transformations to integrate source datasets.
+
+Performed data quality checks on transformed records.
 
 3. Gold Layer – Analytical Data Modelling
-The Gold layer contains business-ready datasets designed for analytical queries and reporting.
-Key implementations:
+
 Designed customer and product dimension tables.
+
 Created a sales fact table.
+
 Implemented Star Schema dimensional modelling.
+
 Established relationships between fact and dimension tables.
-Organized analytical data into structured tables for reporting.
 
-## 🔄 Data Flow
+Prepared structured datasets for analytical queries and reporting.
 
-```text
-CRM Source Files          ERP Source Files
-       |                         |
-       +------------+------------+
-                    |
-                    v
-             +-------------+
-             |   BRONZE    |
-             |  Raw Data   |
-             +-------------+
-                    |
-                    v
-             +-------------+
-             |   SILVER    |
-             | Data Cleaning|
-             | Transformation|
-             | Data Quality |
-             +-------------+
-                    |
-                    v
-             +-------------+
-             |    GOLD     |
-             | Star Schema |
-             | Fact & Dim  |
-             +-------------+
-                    |
-                    v
-          +--------------------+
-          | Analytical Datasets|
-          | Reporting & Analysis|
-          +--------------------+
+🛠️ Technology Stack
 
-          
-## 🛠️ Technology Stack
-<table>
-  <tr>
-    <th>Category</th>
-    <th>Technologies</th>
-  </tr>
-  <tr>
-    <td>Database</td>
-    <td>Microsoft SQL Server</td>
-  </tr>
-  <tr>
-    <td>Query Language</td>
-    <td>T-SQL</td>
-  </tr>
-  <tr>
-    <td>Data Processing</td>
-    <td>SQL Scripts, Stored Procedures</td>
-  </tr>
-  <tr>
-    <td>Architecture</td>
-    <td>Medallion Architecture</td>
-  </tr>
-  <tr>
-    <td>Data Modelling</td>
-    <td>Star Schema</td>
-  </tr>
-  <tr>
-    <td>Version Control</td>
-    <td>Git, GitHub</td>
-  </tr>
-</table>
+Category
+
+Technologies
+
+Database
+
+Microsoft SQL Server
+
+Query Language
+
+T-SQL
+
+Data Processing
+
+SQL Scripts, Stored Procedures
+
+Architecture
+
+Medallion Architecture
+
+Data Modelling
+
+Star Schema
+
+Version Control
+
+Git, GitHub
 
 📊 Key Concepts Demonstrated
+
 Data Warehousing Fundamentals
+
 ETL (Extract, Transform, Load)
+
 Medallion Architecture
+
 Data Cleaning and Transformation
+
 Data Quality Validation
+
 SQL Joins and Aggregations
-SQL Stored Procedures
-Relational and Dimensional Data Modelling
+
+Stored Procedures
+
 Fact and Dimension Tables
+
 Star Schema Design
 
+Relational and Dimensional Modelling
+
 🚀 Getting Started
+
 Prerequisites
+
 Microsoft SQL Server
-SQL Server Management Studio (SSMS)
-Git
+
 SQL Server Management Studio (SSMS)
 
 Git
