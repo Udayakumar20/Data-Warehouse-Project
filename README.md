@@ -45,28 +45,40 @@ Implemented Star Schema dimensional modelling.
 Established relationships between fact and dimension tables.
 Organized analytical data into structured tables for reporting.
 
-🔄 Data Flow
-CRM Source Files       ERP Source Files
-       |                      |
-       +----------+-----------+
-                  |
-                  v
-          BRONZE LAYER
-           Raw Data
-                  |
-                  v
-          SILVER LAYER
-      Cleaning & Transformation
-       Data Quality Validation
-                  |
-                  v
-           GOLD LAYER
-       Star Schema Modelling
-                  |
-                  v
-        Analytical Datasets
-         Reporting & Analysis
+## 🔄 Data Flow
 
+```text
+CRM Source Files          ERP Source Files
+       |                         |
+       +------------+------------+
+                    |
+                    v
+             +-------------+
+             |   BRONZE    |
+             |  Raw Data   |
+             +-------------+
+                    |
+                    v
+             +-------------+
+             |   SILVER    |
+             | Data Cleaning|
+             | Transformation|
+             | Data Quality |
+             +-------------+
+                    |
+                    v
+             +-------------+
+             |    GOLD     |
+             | Star Schema |
+             | Fact & Dim  |
+             +-------------+
+                    |
+                    v
+          +--------------------+
+          | Analytical Datasets|
+          | Reporting & Analysis|
+          +--------------------+
+          
 ## 🛠️ Technology Stack
 <table>
   <tr>
