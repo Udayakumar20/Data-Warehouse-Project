@@ -134,30 +134,6 @@ Make sure the following tools are installed:
 - SQL Server Management Studio (SSMS)
 - Git
 
-### Installation and Setup
-
-**Step 1: Clone the repository**
-
-```bash
-git clone https://github.com/Udayakumar20/Data-Warehouse-Project.git
-```
-
-**Step 2: Navigate to the project directory**
-
-```bash
-cd Data-Warehouse-Project
-```
-
-**Step 3: Open SQL Server Management Studio**
-
-Connect to your local SQL Server instance.
-
-**Step 4: Execute the SQL scripts**
-
-Review the SQL scripts in the repository and execute them in the appropriate dependency order to initialize the database, load source data, perform transformations, and build the analytical data model.
-
----
-
 ## 👨‍💻 Author
 
 **Uday Kumar**
@@ -165,5 +141,3 @@ Review the SQL scripts in the repository and execute them in the appropriate dep
 [GitHub Profile](https://github.com/Udayakumar20) | [Project Repository](https://github.com/Udayakumar20/Data-Warehouse-Project)
 
 ---
-
-*This project demonstrates practical implementation of SQL, data warehousing, data transformation, data quality validation, and dimensional modelling.*
